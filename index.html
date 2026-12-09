@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xy.22 的小窝</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--sky:#cfeaf7;--sky-deep:#8fc3df;--cream:#fffaf2;--white:#fff;--pink:#ffd9e4;--yellow:#ffe9a8;--text:#536577;--shadow:0 12px 28px rgba(143,195,223,.22)}
+html{scroll-behavior:smooth}
+body{font-family:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:radial-gradient(circle at 15% 12%,rgba(255,217,228,.45),transparent 28%),radial-gradient(circle at 85% 18%,rgba(207,234,247,.65),transparent 30%),linear-gradient(180deg,#eef8ff,#fffaf2 65%,#fff3d6);overflow-x:hidden}
+.deco{position:fixed;z-index:0;pointer-events:none;opacity:.75;animation:float 6s ease-in-out infinite}.fish{top:16%;left:5%;font-size:28px}.cloud{top:45%;right:6%;font-size:30px;animation-delay:1s}.star{bottom:18%;left:7%;font-size:24px;animation-delay:1.8s}.tea{bottom:30%;right:10%;font-size:28px;animation-delay:2.4s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+nav{position:sticky;top:0;z-index:100;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px 10px;background:rgba(255,250,242,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(207,234,247,.8)}
+nav a{text-decoration:none;color:#4f7895;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--sky);box-shadow:0 4px 10px rgba(143,195,223,.18);transition:.25s;font-size:14px}nav a:hover{background:var(--pink);transform:translateY(-2px)}
+section{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:70px 24px}h2{text-align:center;font-size:30px;color:#4f7895;margin-bottom:34px}h2::before,h2::after{content:"🐟";margin:0 10px}
+.hero{min-height:88vh;display:flex;align-items:center;justify-content:center;gap:50px;flex-wrap:wrap}.hero-photo{position:relative;width:min(82vw,350px);aspect-ratio:3/4;padding:14px;background:#fff;box-shadow:var(--shadow);border-radius:48% 52% 55% 45%/45% 42% 58% 55%;animation:cloudMorph 7s ease-in-out infinite}.hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}@keyframes cloudMorph{0%,100%{border-radius:48% 52% 55% 45%/45% 42% 58% 55%}50%{border-radius:55% 45% 42% 58%/58% 55% 45% 42%}}
+.hero-text{max-width:520px}.hello{color:var(--sky-deep);font-size:18px}.hero-text h1{margin:12px 0 20px;font-size:58px;color:#4f7895;text-shadow:3px 3px 0 var(--yellow)}.hero-text p{line-height:1.9;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;text-decoration:none;color:#4f7895;background:var(--sky);border:2px solid rgba(255,255,255,.9);box-shadow:0 7px 16px rgba(143,195,223,.25);transition:.25s;cursor:pointer;font-family:inherit;font-size:16px}.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn.pink{background:var(--pink)}.btn.yellow{background:var(--yellow)}.btn.white{background:#fff}
+.about-wrap{display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap}.avatar{width:190px;height:190px;padding:8px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--pink),var(--yellow));box-shadow:var(--shadow)}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid #fff}.about-card{max-width:560px;padding:28px;background:rgba(255,255,255,.9);border-radius:30px;border:2px solid var(--sky);box-shadow:var(--shadow)}.about-card h3{margin-bottom:14px;color:#4f7895;font-size:24px}.about-card p{line-height:1.9}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.info{padding:14px;text-align:center;background:var(--cream);border-radius:20px;border:1px solid var(--pink)}
+.wall-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+.clip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}.clip{padding:18px;background:#fff;border-radius:26px;box-shadow:var(--shadow);border:2px solid var(--yellow);transition:.3s}.clip:hover{transform:rotate(-2deg) translateY(-6px)}.clip .thumb{height:150px;border-radius:20px;background:linear-gradient(135deg,var(--sky),var(--pink));display:flex;align-items:center;justify-content:center;font-size:44px}.clip h3{margin:14px 0 8px;color:#4f7895}.clip p{line-height:1.7;font-size:15px}
+.gacha-wrap{display:flex;flex-direction:column;align-items:center;gap:24px;padding:34px 20px;background:radial-gradient(circle at 50% 0%,rgba(255,233,168,.55),transparent 35%),radial-gradient(circle at 20% 100%,rgba(255,217,228,.45),transparent 30%),#fff;border-radius:34px;border:2px solid var(--sky);box-shadow:var(--shadow)}
+.gacha-machine{position:relative;width:min(86vw,360px);height:440px;border-radius:44px 44px 30px 30px;background:linear-gradient(180deg,#fffaf2,#fff3d6 45%,#ffd9e4);border:10px solid #fff;box-shadow:inset 0 -14px 28px rgba(255,217,228,.35),0 20px 40px rgba(143,195,223,.35);overflow:hidden}
+.gacha-roof{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.88);z-index:6;box-shadow:0 6px 14px rgba(255,217,228,.25)}.roof-title{color:#4f7895;font-size:16px}
+.gacha-lights{position:absolute;top:48px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:5}.gacha-lights i{width:11px;height:11px;border-radius:50%;background:#ffd978;box-shadow:0 0 12px #ffd978;animation:blink 1s infinite}.gacha-lights i:nth-child(2){background:#ff9fbd;box-shadow:0 0 12px #ff9fbd;animation-delay:.15s}.gacha-lights i:nth-child(3){background:#8fc3df;box-shadow:0 0 12px #8fc3df;animation-delay:.3s}.gacha-lights i:nth-child(4){background:#b9dfc9;box-shadow:0 0 12px #b9dfc9;animation-delay:.45s}.gacha-lights i:nth-child(5){background:#c7b7ff;box-shadow:0 0 12px #c7b7ff;animation-delay:.6s}@keyframes blink{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+.gacha-glass{position:absolute;top:78px;left:26px;right:26px;height:240px;border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(207,234,247,.4));border:4px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:2}.gacha-reflection{position:absolute;top:16px;left:20px;width:40px;height:150px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.7),transparent);z-index:4;pointer-events:none}
+.gacha-egg{width:116px;height:144px;border-radius:50% 50% 46% 46%;background:linear-gradient(180deg,#fff 0 48%,#ffd9e4 49% 100%);border:4px solid #fff;box-shadow:0 14px 24px rgba(255,182,193,.4);display:flex;align-items:center;justify-content:center;font-size:46px;z-index:3}.gacha-egg.shaking{animation:shake .38s infinite}@keyframes shake{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(12deg) translateY(-12px)}}
+.gacha-result{display:none;flex-direction:column;align-items:center;gap:8px;text-align:center;z-index:3;animation:resultIn .55s cubic-bezier(.2,1.4,.4,1)}@keyframes resultIn{0%{transform:translateY(32px) scale(.72);opacity:0}100%{transform:none;opacity:1}}.gacha-result.show{display:flex}.gacha-result img{width:164px;height:184px;object-fit:cover;border-radius:28px;border:5px solid #fff;box-shadow:var(--shadow)}.placeholder{width:164px;height:184px;border-radius:28px;border:3px dashed var(--sky-deep);display:flex;align-items:center;justify-content:center;background:var(--cream);color:#7b8c9c;padding:12px;line-height:1.8}.gacha-text{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#4f7895}
+.gacha-plate{position:absolute;bottom:18px;left:20px;right:20px;height:54px;border-radius:24px;background:linear-gradient(180deg,#fff,#f5f7fa);border:3px solid #fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:4}.gacha-slot{width:110px;height:22px;border-radius:999px;background:linear-gradient(180deg,#b9d8e8,#8fc3df)}.gacha-knob{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffd978,#ffb347);border:4px solid #fff;display:flex;align-items:center;justify-content:center}.gacha-knob.turning{animation:turnKnob .5s}@keyframes turnKnob{to{transform:rotate(720deg)}}.knob-line{position:absolute;top:6px;width:4px;height:14px;border-radius:999px;background:#fff}
+.gacha-spark{position:absolute;font-size:22px;pointer-events:none;z-index:8;animation:sparkFly 1s forwards}@keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(20deg)}}
+#gachaBtn{min-width:200px;padding:15px 30px;font-size:18px}#gachaBtn:disabled{opacity:.72;cursor:not-allowed}.gacha-info{text-align:center;line-height:1.9}.gacha-status{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--cream);border:1px solid var(--pink);margin-bottom:6px}.gacha-history{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}.gacha-history span{padding:7px 13px;border-radius:999px;background:linear-gradient(135deg,#fff,#fff3d6);border:1px solid var(--pink);font-size:14px}
+.recipe-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 20px;background:#fff;border-radius:28px;border:2px solid var(--pink);box-shadow:var(--shadow);text-align:center}.recipe-card{width:min(82vw,520px);padding:26px;border-radius:26px;background:linear-gradient(135deg,#f0fff6,#e8f6ff);border:2px solid #b9dfc9}.recipe-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.recipe-item{padding:14px 10px;border-radius:18px;background:rgba(255,255,255,.85);border:1px solid var(--sky);display:flex;flex-direction:column;gap:6px}.recipe-item span{color:#7b8c9c;font-size:14px}.recipe-item strong{color:#4f7895;font-size:18px}.recipe-item.sweet{background:#fff8d8;border-color:#f0d27a}.recipe-placeholder{width:min(82vw,520px);min-height:120px;padding:24px;border-radius:24px;border:3px dashed var(--sky-deep);background:var(--cream);color:#7b8c9c;display:flex;align-items:center;justify-content:center;line-height:1.8}
+.wall{padding:30px;background:rgba(255,255,255,.92);border-radius:32px;border:2px solid var(--pink);box-shadow:var(--shadow)}#hakanai-connect{margin-bottom:24px}.moods{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}.mood{padding:9px 16px;border-radius:999px;background:#fff;border:2px solid var(--sky);cursor:pointer;font-family:inherit}.mood.active{background:var(--yellow);border-color:#e9c254}#nickname{width:100%;padding:14px 16px;margin-bottom:12px;border-radius:22px;border:2px solid var(--sky);outline:none;background:var(--cream);font-family:inherit}textarea{width:100%;min-height:120px;padding:16px;border-radius:22px;border:2px solid var(--sky);outline:none;resize:vertical;font-family:inherit;background:var(--cream)}.danmaku-option{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:#4f7895;cursor:pointer}.search-box{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}.search-box input{padding:11px 15px;border:2px solid var(--sky);border-radius:20px;background:var(--cream);outline:none;font-family:inherit}.messages{margin-top:24px;display:grid;gap:14px}.message{padding:16px;background:var(--cream);border-radius:22px;border-left:6px solid var(--pink);line-height:1.8}.message strong{display:block;color:#4f7895;margin-bottom:4px}.message small{display:block;margin-top:8px;color:#91a4b3}.delete-btn{margin-top:10px;padding:6px 14px;border-radius:999px;border:1px solid var(--pink);background:#fff;color:#d98aa0;cursor:pointer;font-family:inherit}
+.star-btn{position:relative;display:block;margin:22px auto 0;padding:14px 34px;border:none;border-radius:999px;font-family:inherit;font-size:18px;color:#8a6a12;background:linear-gradient(135deg,#fff3b8,#ffd978);box-shadow:0 8px 0 #e8b94f,0 14px 24px rgba(240,190,80,.35);cursor:pointer}.star-btn:active{transform:translateY(6px);box-shadow:0 2px 0 #e8b94f}.star-btn.pop{animation:starPop .35s}@keyframes starPop{45%{transform:scale(1.12) translateY(-2px)}}.star-fly{position:absolute;left:50%;top:50%;font-size:20px;pointer-events:none;animation:flyUp .9s forwards}@keyframes flyUp{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(25deg)}}.count{text-align:center;margin-top:12px;color:#91a4b3}.count.bump{animation:countBump .3s}@keyframes countBump{50%{transform:scale(1.18);color:#d99b1f}}
+.danmaku-layer{position:fixed;left:0;right:0;bottom:20px;z-index:90;pointer-events:none;overflow:hidden}.danmaku{position:absolute;white-space:nowrap;padding:10px 18px;border-radius:999px;color:#4f7895;font-size:16px;box-shadow:var(--shadow);will-change:transform}.danmaku strong{margin-right:6px}.style-1{background:rgba(255,255,255,.95);border:2px solid var(--sky)}.style-2{background:linear-gradient(135deg,#fff0f5,#ffe1ec);border:2px solid var(--pink)}.style-3{background:linear-gradient(135deg,#fff8d8,#ffe9a8);border:2px solid #f0d27a}.style-4{background:linear-gradient(135deg,#e8f6ff,#cfeaf7);border:2px solid #a8d4e8}@keyframes danmakuMove{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 100%))}}
+footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
+@media(max-width:700px){section{padding:50px 16px}.hero-text h1{font-size:42px}.info-grid{grid-template-columns:1fr}.wall{padding:22px}.danmaku{font-size:14px}nav{gap:4px;padding:6px}nav a{padding:4px 9px;font-size:12px}}
+</style>
+</head>
+<body>
+<span class="deco fish">🐟</span><span class="deco cloud">☁️</span><span class="deco star">⭐</span><span class="deco tea">🧋</span>
+<div class="danmaku-layer" id="danmakuLayer"></div>
+<nav id="topNav">
+  <a href="#home">首屏</a><a href="#about">关于 22</a><a href="#clips">名场面</a><a href="#gacha">扭蛋机</a><a href="#recipe">独家配方</a><a href="#wall">应援墙</a>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-photo"><img src="xy22.png" alt="Xy.22"></div>
+  <div class="hero-text">
+    <div class="hello">欢迎来到</div>
+    <h1>Xy.22 的小窝</h1>
+    <p>22 会一直陪在兔兔身边~</p>
+    <a class="btn pink" href="#about">认识一下 22</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>关于 22</h2>
+  <div class="about-wrap">
+    <div class="avatar"><img src="xy22.png" alt="Xy.22"></div>
+    <div class="about-card">
+      <h3>关于 22</h3>
+      <p>欢迎大家来到 22 的小窝~ 主播是个可盐可甜的软萌小子，擅长流行和 R&B🍬，喜欢的姐姐可以点点关注❤️</p>
+      <div class="info-grid">
+        <div class="info">ID：Xy.22</div>
+        <div class="info">所属：@仙音阁</div>
+        <div class="info">直播时间：15:00 / 21:00</div>
+        <div class="info">一直陪着兔兔 🐰</div>
+      </div>
+    </div>
+  </div>
+  <div class="wall-actions">
+    <a class="btn" href="https://v.douyin.com/l5BR3_Ps87I/" target="_blank" rel="noopener noreferrer">去找他</a>
+    <a class="btn yellow" href="https://163cn.tv/blozrsUI" target="_blank" rel="noopener noreferrer">☁️ 博客</a>
+    <a class="btn white" href="https://m.bilibili.com/space/620870849?from=search" target="_blank" rel="noopener noreferrer">B 站录屏组</a>
+    <a class="btn pink" href="https://v.douyin.com/u_M6k9-6qzA/" target="_blank" rel="noopener noreferrer">🎵 歌单</a>
+  </div>
+</section>
+
+<section id="clips">
+  <h2>名场面</h2>
+  <div class="clip-grid">
+    <div class="clip">
+      <div class="thumb">#️⃣</div><h3>#xy22</h3><p>所有和 22 有关的可爱瞬间～</p>
+      <div class="wall-actions">
+        <a class="btn yellow" href="https://www.douyin.com/search/xy22?type=hashtag" target="_blank" rel="noopener noreferrer">打开</a>
+        <button class="btn white" type="button" onclick="copyTopic('xy22')">复制话题</button>
+      </div>
+    </div>
+    <div class="clip">
+      <div class="thumb">🐟</div><h3>#22 的呆呆日常</h3><p>收集呆呆的、软乎乎的日常 ✨</p>
+      <div class="wall-actions">
+        <a class="btn pink" href="https://www.douyin.com/search/22%E7%9A%84%E5%91%86%E5%91%86%E6%97%A5%E5%B8%B8?type=hashtag" target="_blank" rel="noopener noreferrer">打开</a>
+        <button class="btn white" type="button" onclick="copyTopic('22 的呆呆日常')">复制话题</button>
+      </div>
+    </div>
+  </div>
+  <div class="wall-actions"><a class="btn" href="https://www.douyin.com/" target="_blank" rel="noopener noreferrer">打开抖音首页</a></div>
+</section>
+
+<section id="gacha">
+  <h2>兔兔扭蛋机</h2>
+  <div class="gacha-wrap">
+    <div class="gacha-machine" id="gachaMachine">
+      <div class="gacha-roof"><span>🐟</span><span class="roof-title">22 专属扭蛋</span><span>⭐</span></div>
+      <div class="gacha-lights"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="gacha-glass">
+        <div class="gacha-reflection"></div>
+        <div class="gacha-egg" id="gachaEgg">🥚</div>
+        <div class="gacha-result" id="gachaResult">
+          <img id="gachaImage" src="" alt="扭出来的 22" style="display:none">
+          <div class="placeholder" id="gachaPlaceholder">等主播形象图～<br>gacha1～gacha10.png</div>
+          <div class="gacha-text" id="gachaText">今天的 22 出现啦！</div>
+        </div>
+      </div>
+      <div class="gacha-plate"><div class="gacha-slot"></div><div class="gacha-knob" id="gachaKnob"><span class="knob-line"></span></div></div>
+    </div>
+    <button class="btn pink" id="gachaBtn" type="button">扭一下！</button>
+    <div class="gacha-info">
+      <div class="gacha-status" id="gachaStatus">今天还没有扭哦～</div>
+      <div id="gachaCount">已经收集 0 次</div>
+      <div class="gacha-history" id="gachaHistory"></div>
+    </div>
+  </div>
+</section>
+
+<section id="recipe">
+  <h2>独家配方</h2>
+  <div class="recipe-wrap">
+    <div class="recipe-card">
+      <div class="recipe-items">
+        <div class="recipe-item"><span>基底</span><strong>绿妍</strong></div>
+        <div class="recipe-item"><span>加入</span><strong>芭乐汁</strong></div>
+        <div class="recipe-item"><span>加入</span><strong>葡萄🍇</strong></div>
+        <div class="recipe-item"><span>做成</span><strong>冰沙</strong></div>
+        <div class="recipe-item sweet"><span>甜度</span><strong>少少甜</strong></div>
+      </div>
+    </div>
+    <div class="recipe-placeholder">第二杯的配方还在等～🧋</div>
+    <p style="color:#4f7895;font-size:18px">这是 22 和兔兔的奶茶大转盘</p>
+    <div class="link-list"><button class="btn yellow" id="copyMiniBtn" type="button">🧩 复制自定义转盘口令</button></div>
+    <div style="color:#7b8c9c;font-size:15px;line-height:1.8">复制后打开微信，粘贴到聊天框再点击～</div>
+  </div>
+</section>
+
+<section id="wall">
+  <h2>写给 22 的话</h2>
+  <div class="wall">
+    <div id="hakanai-connect"></div>
+    <script async src="https://connect.hakanai.io/embed.js" data-key="d82f0d6b-87d9-4e19-9b49-8eb857010e50" data-page-id="xy22-home"></script>
+
+    <div class="moods">
+      <button class="mood" type="button" data-mood="😊">😊 开心</button>
+      <button class="mood" type="button" data-mood="🥰">🥰 喜欢</button>
+      <button class="mood" type="button" data-mood="🥺">🥺 想他了</button>
+      <button class="mood" type="button" data-mood="😴">😴 困困</button>
+      <button class="mood" type="button" data-mood="✨">✨ 元气满满</button>
+    </div>
+    <input id="nickname" type="text" maxlength="20" placeholder="昵称" value="匿名兔兔">
+    <textarea id="letter" maxlength="300" placeholder="写下想对 22 说的话～"></textarea>
+    <label class="danmaku-option"><input type="checkbox" id="danmakuCheck"><span>💬 飘屏模式</span></label>
+    <div class="wall-actions"><button class="btn pink" id="sendBtn" type="button">贴到墙上</button></div>
+    <div class="search-box">
+      <input id="searchText" type="text" placeholder="搜索昵称或留言">
+      <input id="searchDate" type="date">
+      <button class="btn white" id="searchBtn" type="button">查找</button>
+      <button class="btn white" id="clearSearchBtn" type="button">显示全部</button>
+    </div>
+    <div class="messages" id="messages"></div>
+    <button class="star-btn" id="starBtn" type="button">⭐ 点亮小星星</button>
+    <div class="count" id="count">已经点亮 0 颗小星星</div>
+    <p style="text-align:center;margin-top:18px;font-size:14px;color:#91a4b3">本地留言用于飘屏；公开留言请使用上方 Hakanai，提交后需要审核。</p>
+  </div>
+</section>
+
+<footer>Made with 🐟🧋 for Xy.22</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  function copyTopic(name){
+    const text="#"+name;
+    if(navigator.clipboard) navigator.clipboard.writeText(text).then(()=>alert("已复制："+text)).catch(()=>prompt("手动复制：",text));
+    else prompt("手动复制：",text);
+  }
+  window.copyTopic=copyTopic;
+
+  const moods=document.querySelectorAll(".mood");
+  let selectedMood="";
+  moods.forEach(b=>b.addEventListener("click",()=>{
+    moods.forEach(x=>x.classList.remove("active"));
+    b.classList.add("active"); selectedMood=b.dataset.mood||"";
+  }));
+
+  const topNav=document.getElementById("topNav");
+  const nicknameInput=document.getElementById("nickname");
+  const letter=document.getElementById("letter");
+  const danmakuCheck=document.getElementById("danmakuCheck");
+  const sendBtn=document.getElementById("sendBtn");
+  const messages=document.getElementById("messages");
+  const danmakuLayer=document.getElementById("danmakuLayer");
+  const searchText=document.getElementById("searchText");
+  const searchDate=document.getElementById("searchDate");
+  const count=document.getElementById("count");
+  const starBtn=document.getElementById("starBtn");
+
+  nicknameInput.value=localStorage.getItem("xy22-nickname")||"匿名兔兔";
+  let starCount=Number(localStorage.getItem("xy22-stars")||0);
+  if(isNaN(starCount)||starCount<0) starCount=0;
+  function updateStars(){count.textContent="已经点亮 "+starCount+" 颗小星星";localStorage.setItem("xy22-stars",String(starCount))}
+  function flyStar(){
+    const f=document.createElement("span");f.className="star-fly";f.textContent="✨";
+    f.style.setProperty("--dx",(Math.random()*160-80)+"px");f.style.setProperty("--dy",-(60+Math.random()*70)+"px");
+    starBtn.appendChild(f);setTimeout(()=>f.remove(),950);
+  }
+  starBtn.addEventListener("click",()=>{
+    starCount++;updateStars();starBtn.classList.remove("pop");void starBtn.offsetWidth;starBtn.classList.add("pop");flyStar();
+    starBtn.textContent="✨ +1";clearTimeout(starBtn._t);starBtn._t=setTimeout(()=>starBtn.textContent="⭐ 再点亮一颗",700);
+  });
+  updateStars();
+
+  let activeDanmakus=[],tracks=[],danmakuTimer=null,danmakuIndex=0,filteredIds=null;
+  function adjustArea(){
+    danmakuLayer.style.top=(topNav?topNav.offsetHeight:0)+"px";
+    const n=Math.max(1,Math.floor(danmakuLayer.clientHeight/48));
+    tracks=[];for(let i=0;i<n;i++) tracks.push({top:i*48+4,freeAt:0});
+  }
+  adjustArea();window.addEventListener("resize",adjustArea);window.addEventListener("load",adjustArea);setTimeout(adjustArea,100);
+  function findTrack(){
+    const now=Date.now();
+    const free=tracks.map((t,i)=>({t,i})).filter(x=>now>=x.t.freeAt).sort((a,b)=>a.t.top-b.t.top);
+    if(free.length) return free[0];
+    return tracks.map((t,i)=>({t,i})).sort((a,b)=>a.t.freeAt-b.t.freeAt)[0];
+  }
+  function showDanmaku(name,text){
+    const el=document.createElement("div");el.className="danmaku style-"+(1+Math.floor(Math.random()*4));
+    const s=document.createElement("strong");s.textContent=name||"匿名兔兔";el.appendChild(s);
+    const p=document.createElement("span");p.textContent=text;el.appendChild(p);
+    danmakuLayer.appendChild(el);el.style.visibility="hidden";el.style.left="100vw";
+    const w=el.offsetWidth,vw=window.innerWidth,duration=11+Math.random()*4,speed=vw/duration;
+    const info=findTrack(),track=info.t,idx=info.i,now=Date.now();let start=now;
+    const last=activeDanmakus.filter(x=>x.trackIndex===idx).sort((a,b)=>b.start-a.start)[0];
+    if(last){
+      const elapsed=(now-last.start)/1000,lastX=vw-speed*elapsed,need=last.w+w+28;
+      if(lastX<need) start=now+(need-Math.max(lastX,0))/speed*1000;
+    }
+    el.style.top=track.top+"px";el.style.animation="danmakuMove "+duration+"s linear forwards";track.freeAt=start+duration*1000;
+    const rec={el,start,w,trackIndex:idx};activeDanmakus.push(rec);const delay=Math.max(0,start-now);
+    setTimeout(()=>el.style.visibility="visible",delay);
+    setTimeout(()=>{el.remove();activeDanmakus=activeDanmakus.filter(x=>x!==rec)},delay+duration*1000+100);
+  }
+  function startLoop(){
+    if(danmakuTimer) return;
+    danmakuTimer=setInterval(()=>{
+      const list=getMessages();if(!list.length) return;
+      const item=list[danmakuIndex%list.length];danmakuIndex++;showDanmaku(item.name,item.text);
+    },1200);
+  }
+  function stopLoop(){clearInterval(danmakuTimer);danmakuTimer=null;activeDanmakus=[];danmakuLayer.innerHTML="";tracks.forEach(t=>t.freeAt=0)}
+  danmakuCheck.addEventListener("change",()=>{danmakuCheck.checked?(adjustArea(),startLoop()):stopLoop()});
+
+  function makeId(){return "m_"+Date.now()+"_"+Math.random().toString(36).slice(2,9)}
+  function getMessages(){
+    let list=[];try{list=JSON.parse(localStorage.getItem("xy22-wall")||"[]")}catch(e){list=[]}
+    if(!Array.isArray(list)) list=[];
+    let changed=false;list.forEach(x=>{if(x&&typeof x.text==="string"&&!x.id){x.id=makeId();changed=true}});
+    if(changed) localStorage.setItem("xy22-wall",JSON.stringify(list));
+    return list.filter(x=>x&&typeof x.text==="string");
+  }
+  function dateKey(x){
+    if(x.ts){const d=new Date(x.ts);if(!isNaN(d)) return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+    return "";
+  }
+  function match(x){
+    const k=searchText.value.trim().toLowerCase(),d=searchDate.value.trim();
+    const km=!k||(x.name||"").toLowerCase().includes(k)||(x.text||"").toLowerCase().includes(k);
+    const dm=!d||dateKey(x)===d;
+    return k&&d?(km||dm):(km&&dm);
+  }
+  function shown(){const all=getMessages();return filteredIds?all.filter(x=>filteredIds.includes(x.id)):all}
+  function load(){
+    const list=shown();messages.innerHTML="";
+    if(!list.length){messages.textContent="没有找到留言～";return}
+    list.forEach(x=>{
+      const d=document.createElement("div");d.className="message";
+      const n=document.createElement("strong");n.textContent=x.name||"匿名兔兔";
+      const t=document.createElement("div");t.textContent=x.text;
+      const time=document.createElement("small");time.textContent=x.time||"";
+      const del=document.createElement("button");del.type="button";del.className="delete-btn";del.textContent="删除";del.dataset.id=x.id;
+      d.append(n,t,time,document.createElement("br"),del);messages.appendChild(d);
+    });
+  }
+  messages.addEventListener("click",e=>{
+    const b=e.target.closest(".delete-btn");if(!b) return;
+    const all=getMessages(),i=all.findIndex(x=>x.id===b.dataset.id);if(i<0) return;
+    if(!confirm("确定删除这条留言吗？")) return;
+    all.splice(i,1);localStorage.setItem("xy22-wall",JSON.stringify(all));
+    if(filteredIds) filteredIds=filteredIds.filter(id=>id!==b.dataset.id);
+    load();if(!all.length){stopLoop();danmakuCheck.checked=false}
+  });
+  function runSearch(){
+    const k=searchText.value.trim(),d=searchDate.value.trim();
+    filteredIds=(!k&&!d)?null:getMessages().filter(match).map(x=>x.id);load();
+  }
+  document.getElementById("searchBtn").addEventListener("click",runSearch);
+  searchText.addEventListener("input",runSearch);searchDate.addEventListener("change",runSearch);
+  document.getElementById("clearSearchBtn").addEventListener("click",()=>{searchText.value="";searchDate.value="";filteredIds=null;load()});
+  sendBtn.addEventListener("click",()=>{
+    const name=nicknameInput.value.trim()||"匿名兔兔",text=letter.value.trim();
+    if(!text){alert("先写一句话吧～");return}
+    localStorage.setItem("xy22-nickname",name);
+    const now=new Date(),final=(selectedMood?selectedMood+" ":"")+text,list=getMessages();
+    list.push({id:makeId(),name,text:final,ts:now.getTime(),time:now.toLocaleString("zh-CN")});
+    localStorage.setItem("xy22-wall",JSON.stringify(list));
+    if(filteredIds) filteredIds=getMessages().filter(match).map(x=>x.id);
+    if(danmakuCheck.checked){adjustArea();showDanmaku(name,final);startLoop()}
+    letter.value="";selectedMood="";moods.forEach(x=>x.classList.remove("active"));load();
+  });
+  load();
+
+  function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  const gachaMachine=document.getElementById("gachaMachine"),gachaBtn=document.getElementById("gachaBtn"),
+        gachaEgg=document.getElementById("gachaEgg"),gachaResult=document.getElementById("gachaResult"),
+        gachaImage=document.getElementById("gachaImage"),gachaPlaceholder=document.getElementById("gachaPlaceholder"),
+        gachaText=document.getElementById("gachaText"),gachaStatus=document.getElementById("gachaStatus"),
+        gachaCount=document.getElementById("gachaCount"),gachaHistory=document.getElementById("gachaHistory"),
+        gachaKnob=document.getElementById("gachaKnob");
+  let records={},list=[];
+  try{records=JSON.parse(localStorage.getItem("xy22-gacha")||"{}");list=JSON.parse(localStorage.getItem("xy22-gacha-list")||"[]")}catch(e){records={};list=[]}
+  if(typeof records!=="object"||!records) records={};if(!Array.isArray(list)) list=[];
+  const lines=["今天的 22 出现啦！","抓到一只软乎乎的 22～","22 正在看着兔兔！","叮咚，专属主播形象掉落～"];
+  const images=Array.from({length:10},(_,i)=>"gacha"+(i+1)+".png");
+  let busy=false;
+  function sparks(){
+    ["✨","⭐","💛","🐟","🧋"].forEach(()=>{
+      const s=document.createElement("span");s.className="gacha-spark";s.textContent=["✨","⭐","💛","🐟","🧋"][Math.floor(Math.random()*5)];
+      s.style.left=(30+Math.random()*40)+"%";s.style.top=(40+Math.random()*22)+"%";
+      s.style.setProperty("--dx",(Math.random()*200-100)+"px");s.style.setProperty("--dy",-(80+Math.random()*90)+"px");
+      gachaMachine.appendChild(s);setTimeout(()=>s.remove(),1000);
+    });
+  }
+  function showSaved(){
+    const rec=list[list.length-1]||"";const parts=rec.split("｜");let img="",text="";
+    if(parts.length>=2){img=(parts[0].split("：")[1]||"").trim();text=parts.slice(1).join("｜")}
+    if(img&&images.includes(img)){
+      gachaImage.src=img;gachaImage.style.display="block";gachaPlaceholder.style.display="none";
+      gachaImage.onerror=()=>{gachaImage.style.display="none";gachaPlaceholder.style.display="flex"};
+    }else{gachaImage.src="";gachaImage.style.display="none";gachaPlaceholder.style.display="flex"}
+    gachaText.textContent=text||"今天的 22 出现啦！";
+  }
+  function render(){
+    const done=records[today()]===true;gachaCount.textContent="已经收集 "+list.length+" 次";
+    if(done){
+      gachaBtn.textContent="今天已经扭过啦";gachaBtn.disabled=true;gachaStatus.textContent="今天的 22 已经来啦，明天见～";
+      gachaEgg.style.display="none";gachaResult.classList.add("show");showSaved();
+    }else{
+      gachaBtn.textContent="扭一下！";gachaBtn.disabled=false;gachaStatus.textContent="今天还没有扭哦～";
+      gachaEgg.style.display="flex";gachaResult.classList.remove("show");gachaImage.style.display="none";gachaPlaceholder.style.display="flex";
+    }
+    gachaHistory.innerHTML="";list.slice(-6).reverse().forEach(t=>{const s=document.createElement("span");s.textContent=t.split("｜").slice(1).join("｜")||t;gachaHistory.appendChild(s)});
+  }
+  gachaBtn.addEventListener("click",()=>{
+    if(busy) return;if(records[today()]===true){alert("今天已经扭过啦，明天再来～");return}
+    busy=true;gachaBtn.disabled=true;gachaStatus.textContent="正在努力摇晃…";gachaEgg.classList.add("shaking");
+    gachaResult.classList.remove("show");gachaKnob.classList.remove("turning");void gachaKnob.offsetWidth;gachaKnob.classList.add("turning");
+    setTimeout(()=>{
+      const line=lines[Math.floor(Math.random()*lines.length)];
+      const img=images[Math.floor(Math.random()*images.length)];
+      records[today()]=true;list.push(today()+"："+img+"｜"+line);
+      localStorage.setItem("xy22-gacha",JSON.stringify(records));localStorage.setItem("xy22-gacha-list",JSON.stringify(list));
+      gachaEgg.classList.remove("shaking");gachaEgg.style.display="none";gachaResult.classList.add("show");
+      gachaImage.src=img;gachaImage.style.display="block";gachaPlaceholder.style.display="none";gachaText.textContent=line;
+      gachaImage.onerror=()=>{gachaImage.style.display="none";gachaPlaceholder.style.display="flex"};
+      sparks();busy=false;render();
+    },1200);
+  });
+  render();
+
+  const mini="#小程序://自定义转盘/3bvifm6mTlg87ZI";
+  document.getElementById("copyMiniBtn").addEventListener("click",()=>{
+    if(navigator.clipboard) navigator.clipboard.writeText(mini).then(()=>alert("已复制，去微信粘贴～")).catch(()=>prompt("手动复制：",mini));
+    else prompt("手动复制：",mini);
+  });
+});
+</script>
+</body>
+</html>
