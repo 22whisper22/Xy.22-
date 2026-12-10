@@ -47,7 +47,6 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
 <nav id="topNav">
   <a href="#home">首屏</a><a href="#about">关于 22</a><a href="#clips">名场面</a><a href="#gacha">扭蛋机</a><a href="#recipe">独家配方</a><a href="#wall">应援墙</a>
 </nav>
-
 <section id="home" class="hero">
   <div class="hero-photo"><img src="xy22.png" alt="Xy.22"></div>
   <div class="hero-text">
@@ -57,7 +56,6 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
     <a class="btn pink" href="#about">认识一下 22</a>
   </div>
 </section>
-
 <section id="about">
   <h2>关于 22</h2>
   <div class="about-wrap">
@@ -80,7 +78,6 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
     <a class="btn pink" href="https://v.douyin.com/u_M6k9-6qzA/" target="_blank" rel="noopener noreferrer">🎵 歌单</a>
   </div>
 </section>
-
 <section id="clips">
   <h2>名场面</h2>
   <div class="clip-grid">
@@ -101,7 +98,6 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
   </div>
   <div class="wall-actions"><a class="btn" href="https://www.douyin.com/" target="_blank" rel="noopener noreferrer">打开抖音首页</a></div>
 </section>
-
 <section id="gacha">
   <h2>兔兔扭蛋机</h2>
   <div class="gacha-wrap">
@@ -127,7 +123,6 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
     </div>
   </div>
 </section>
-
 <section id="recipe">
   <h2>独家配方</h2>
   <div class="recipe-wrap">
@@ -146,12 +141,30 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
     <div style="color:#7b8c9c;font-size:15px;line-height:1.8">复制后打开微信，粘贴到聊天框再点击～</div>
   </div>
 </section>
-
 <section id="wall">
   <h2>写给 22 的话</h2>
   <div class="wall">
     <div id="hakanai-connect"></div>
     <script async src="https://connect.hakanai.io/embed.js" data-key="d82f0d6b-87d9-4e19-9b49-8eb857010e50" data-page-id="xy22-home"></script>
+
+    <div style="margin:24px 0;padding:20px;background:#fff;border-radius:26px;border:2px solid var(--sky);">
+      <h4 style="text-align:center;color:#4f7895;margin-bottom:16px;">🐟 GitHub 公开留言区（需要GitHub账号）</h4>
+      <script src="https://giscus.app/client.js"
+        data-repo="22whisper22/Xy.22-"
+        data-repo-id="R_kgDOWMaFtg"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWMaFts4DNHmU"
+        data-mapping="url"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </div>
 
     <div class="moods">
       <button class="mood" type="button" data-mood="😊">😊 开心</button>
@@ -173,12 +186,10 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
     <div class="messages" id="messages"></div>
     <button class="star-btn" id="starBtn" type="button">⭐ 点亮小星星</button>
     <div class="count" id="count">已经点亮 0 颗小星星</div>
-    <p style="text-align:center;margin-top:18px;font-size:14px;color:#91a4b3">本地留言用于飘屏；公开留言请使用上方 Hakanai，提交后需要审核。</p>
+    <p style="text-align:center;margin-top:18px;font-size:14px;color:#91a4b3">本地留言用于飘屏；公开留言请使用上方 Hakanai / GitHub留言区。</p>
   </div>
 </section>
-
 <footer>Made with 🐟🧋 for Xy.22</footer>
-
 <script>
 document.addEventListener("DOMContentLoaded",function(){
   function copyTopic(name){
@@ -187,14 +198,12 @@ document.addEventListener("DOMContentLoaded",function(){
     else prompt("手动复制：",text);
   }
   window.copyTopic=copyTopic;
-
   const moods=document.querySelectorAll(".mood");
   let selectedMood="";
   moods.forEach(b=>b.addEventListener("click",()=>{
     moods.forEach(x=>x.classList.remove("active"));
     b.classList.add("active"); selectedMood=b.dataset.mood||"";
   }));
-
   const topNav=document.getElementById("topNav");
   const nicknameInput=document.getElementById("nickname");
   const letter=document.getElementById("letter");
@@ -206,7 +215,6 @@ document.addEventListener("DOMContentLoaded",function(){
   const searchDate=document.getElementById("searchDate");
   const count=document.getElementById("count");
   const starBtn=document.getElementById("starBtn");
-
   nicknameInput.value=localStorage.getItem("xy22-nickname")||"匿名兔兔";
   let starCount=Number(localStorage.getItem("xy22-stars")||0);
   if(isNaN(starCount)||starCount<0) starCount=0;
@@ -221,7 +229,6 @@ document.addEventListener("DOMContentLoaded",function(){
     starBtn.textContent="✨ +1";clearTimeout(starBtn._t);starBtn._t=setTimeout(()=>starBtn.textContent="⭐ 再点亮一颗",700);
   });
   updateStars();
-
   let activeDanmakus=[],tracks=[],danmakuTimer=null,danmakuIndex=0,filteredIds=null;
   function adjustArea(){
     danmakuLayer.style.top=(topNav?topNav.offsetHeight:0)+"px";
@@ -261,7 +268,6 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   function stopLoop(){clearInterval(danmakuTimer);danmakuTimer=null;activeDanmakus=[];danmakuLayer.innerHTML="";tracks.forEach(t=>t.freeAt=0)}
   danmakuCheck.addEventListener("change",()=>{danmakuCheck.checked?(adjustArea(),startLoop()):stopLoop()});
-
   function makeId(){return "m_"+Date.now()+"_"+Math.random().toString(36).slice(2,9)}
   function getMessages(){
     let list=[];try{list=JSON.parse(localStorage.getItem("xy22-wall")||"[]")}catch(e){list=[]}
@@ -306,7 +312,8 @@ document.addEventListener("DOMContentLoaded",function(){
     filteredIds=(!k&&!d)?null:getMessages().filter(match).map(x=>x.id);load();
   }
   document.getElementById("searchBtn").addEventListener("click",runSearch);
-  searchText.addEventListener("input",runSearch);searchDate.addEventListener("change",runSearch);
+  searchText.addEventListener("input",runSearch);
+  searchDate.addEventListener("change",runSearch);
   document.getElementById("clearSearchBtn").addEventListener("click",()=>{searchText.value="";searchDate.value="";filteredIds=null;load()});
   sendBtn.addEventListener("click",()=>{
     const name=nicknameInput.value.trim()||"匿名兔兔",text=letter.value.trim();
@@ -320,7 +327,6 @@ document.addEventListener("DOMContentLoaded",function(){
     letter.value="";selectedMood="";moods.forEach(x=>x.classList.remove("active"));load();
   });
   load();
-
   function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
   const gachaMachine=document.getElementById("gachaMachine"),gachaBtn=document.getElementById("gachaBtn"),
         gachaEgg=document.getElementById("gachaEgg"),gachaResult=document.getElementById("gachaResult"),
@@ -378,7 +384,6 @@ document.addEventListener("DOMContentLoaded",function(){
     },1200);
   });
   render();
-
   const mini="#小程序://自定义转盘/3bvifm6mTlg87ZI";
   document.getElementById("copyMiniBtn").addEventListener("click",()=>{
     if(navigator.clipboard) navigator.clipboard.writeText(mini).then(()=>alert("已复制，去微信粘贴～")).catch(()=>prompt("手动复制：",mini));
