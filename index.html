@@ -144,9 +144,6 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
 <section id="wall">
   <h2>写给 22 的话</h2>
   <div class="wall">
-    <div id="hakanai-connect"></div>
-    <script async src="https://connect.hakanai.io/embed.js" data-key="d82f0d6b-87d9-4e19-9b49-8eb857010e50" data-page-id="xy22-home"></script>
-
     <div style="margin:24px 0;padding:20px;background:#fff;border-radius:26px;border:2px solid var(--sky);">
       <h4 style="text-align:center;color:#4f7895;margin-bottom:16px;">🐟 GitHub 公开留言区（需要GitHub账号）</h4>
       <script src="https://giscus.app/client.js"
@@ -157,7 +154,7 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
         data-mapping="url"
         data-strict="0"
         data-reactions-enabled="1"
-        data-emit-metadata="0"
+        data-emit-metadata="1"
         data-input-position="bottom"
         data-theme="preferred_color_scheme"
         data-lang="zh-CN"
@@ -175,7 +172,7 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
     </div>
     <input id="nickname" type="text" maxlength="20" placeholder="昵称" value="匿名兔兔">
     <textarea id="letter" maxlength="300" placeholder="写下想对 22 说的话～"></textarea>
-    <label class="danmaku-option"><input type="checkbox" id="danmakuCheck"><span>💬 飘屏模式</span></label>
+    <label class="danmaku-option"><input type="checkbox" id="danmakuCheck"><span>💬 飘屏模式（本地仅自己可见）</span></label>
     <div class="wall-actions"><button class="btn pink" id="sendBtn" type="button">贴到墙上</button></div>
     <div class="search-box">
       <input id="searchText" type="text" placeholder="搜索昵称或留言">
@@ -186,7 +183,7 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
     <div class="messages" id="messages"></div>
     <button class="star-btn" id="starBtn" type="button">⭐ 点亮小星星</button>
     <div class="count" id="count">已经点亮 0 颗小星星</div>
-    <p style="text-align:center;margin-top:18px;font-size:14px;color:#91a4b3">本地留言用于飘屏；公开留言请使用上方 Hakanai / GitHub留言区。</p>
+    <p style="text-align:center;margin-top:18px;font-size:14px;color:#91a4b3">本地留言仅自己可见；公开留言使用上方GitHub留言区。</p>
   </div>
 </section>
 <footer>Made with 🐟🧋 for Xy.22</footer>
@@ -389,6 +386,25 @@ document.addEventListener("DOMContentLoaded",function(){
     if(navigator.clipboard) navigator.clipboard.writeText(mini).then(()=>alert("已复制，去微信粘贴～")).catch(()=>prompt("手动复制：",mini));
     else prompt("手动复制：",mini);
   });
+
+  //===== giscus评论转公开飘屏 =====
+  let giscusSeenIds = new Set();
+  window.addEventListener('message', (event) => {
+    if (event.origin !== 'https://giscus.app') return;
+    if (!event.data?.giscus?.metadata) return;
+    const meta = event.data.giscus.metadata;
+    const comments = meta.comments || [];
+    comments.forEach(cmt => {
+      const cid = cmt.id;
+      if(giscusSeenIds.has(cid)) return;
+      giscusSeenIds.add(cid);
+      const authorName = cmt.author?.login || "GitHub访客";
+      const contentText = cmt.bodyText || "";
+      if(!contentText.trim()) return;
+      showDanmaku(authorName, contentText);
+    })
+  })
+  //================================
 });
 </script>
 </body>
