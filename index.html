@@ -37,6 +37,7 @@ section{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:70px 
 .wall{padding:30px;background:rgba(255,255,255,.92);border-radius:32px;border:2px solid var(--pink);box-shadow:var(--shadow)}
 .pub-danmu-block{margin:24px 0;padding:20px;background:#fff;border-radius:26px;border:2px solid var(--pink);}
 #pubTip{margin-top:10px;font-size:14px;color:#7b8c9c;text-align:center;min-height:20px;}
+.warn-text{font-size:13px;color:#d26b45;text-align:center;margin:8px 0;line-height:1.6}
 .moods{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}.mood{padding:9px 16px;border-radius:999px;background:#fff;border:2px solid var(--sky);cursor:pointer;font-family:inherit}.mood.active{background:var(--yellow);border-color:#e9c254}
 #nickname{width:100%;padding:14px 16px;margin-bottom:12px;border-radius:22px;border:2px solid var(--sky);outline:none;background:var(--cream);font-family:inherit}
 textarea{width:100%;min-height:120px;padding:16px;border-radius:22px;border:2px solid var(--sky);outline:none;resize:vertical;font-family:inherit;background:var(--cream)}
@@ -155,6 +156,7 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
     <!-- 公开Worker弹幕模块 -->
     <div class="pub-danmu-block">
       <h4 style="text-align:center;color:#4f7895;margin-bottom:16px;">✨公开实时弹幕（无需账号，全部访客可见）</h4>
+      <div class="warn-text">⚠️受网络环境限制，部分宽带网络可能连接失败；手机热点通常可以正常使用。未来绑定自定义域名可以解决该问题。</div>
       <input id="pubName" type="text" maxlength="20" placeholder="昵称" style="width:100%;padding:14px 16px;margin-bottom:12px;border-radius:22px;border:2px solid var(--pink);outline:none;background:var(--cream);font-family:inherit;">
       <textarea id="pubText" maxlength="120" placeholder="发送公开飘屏弹幕..." style="width:100%;min-height:90px;padding:16px;border-radius:22px;border:2px solid var(--pink);outline:none;resize:vertical;font-family:inherit;background:var(--cream)"></textarea>
       <div class="wall-actions" style="margin-top:12px;">
@@ -183,7 +185,7 @@ footer{position:relative;z-index:1;padding:40px;text-align:center;color:#91a4b3}
     <div class="messages" id="messages"></div>
     <button class="star-btn" id="starBtn" type="button">⭐ 点亮小星星</button>
     <div class="count" id="count">已经点亮 0 颗小星星</div>
-    <p style="text-align:center;margin-top:18px;font-size:14px;color:#91a4b3">本地留言仅自己可见；上方为公开弹幕，无需登录。</p>
+    <p style="text-align:center;margin-top:18px;font-size:14px;color:#91a4b3">本地留言仅保存在你的浏览器；上方公开弹幕需要合适网络环境。</p>
   </div>
 </section>
 <footer>Made with 🐟🧋 for Xy.22</footer>
